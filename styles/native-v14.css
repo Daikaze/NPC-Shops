@@ -296,3 +296,78 @@
 .npc-shops-window .ns-category[hidden],
 .npc-shops-window .ns-category .ns-item[hidden],
 .npc-shops-window .ns-no-results[hidden] { display: none !important; }
+
+/* Native storefront contrast: the shop is always dark, regardless of the
+ * surrounding Foundry/dnd5e theme. Keep these tokens local to this window. */
+.application.npc-shops-native .npc-shops-window {
+  --color-bg: #17171b;
+  --color-bg-option: #26262b;
+  --color-text-primary: #f0ede7;
+  --color-text-secondary: #bcb8b2;
+  --color-border-light-primary: #625e58;
+  --button-text-color: #f0ede7;
+  --button-background-color: #29292f;
+  --button-border-color: #6b665f;
+  --input-text-color: #f7f4ef;
+  --input-background-color: #1d1d22;
+  --input-border-color: #746b5c;
+  color-scheme: dark;
+  color: #f0ede7 !important;
+  background: #17171b !important;
+}
+.application.npc-shops-native .npc-shops-window .ns-native-summary,
+.application.npc-shops-native .npc-shops-window .ns-mp-sidebar,
+.application.npc-shops-native .npc-shops-window .ns-mp-bill {
+  color: #f0ede7 !important;
+}
+.application.npc-shops-native .npc-shops-window .ns-native-merchant h2,
+.application.npc-shops-native .npc-shops-window .ns-itemtext strong,
+.application.npc-shops-native .npc-shops-window .ns-stock-name strong {
+  color: #f7f4ef !important;
+}
+.application.npc-shops-native .npc-shops-window .ns-native-merchant small,
+.application.npc-shops-native .npc-shops-window .ns-native-buyer,
+.application.npc-shops-native .npc-shops-window .ns-native-balance > small,
+.application.npc-shops-native .npc-shops-window .ns-itemtext small,
+.application.npc-shops-native .npc-shops-window .ns-stock-detail small,
+.application.npc-shops-native .npc-shops-window .ns-coin-editor-caption,
+.application.npc-shops-native .npc-shops-window .ns-mp-bill-empty,
+.application.npc-shops-native .npc-shops-window .ns-mp-after {
+  color: #c9c4bd !important;
+}
+.application.npc-shops-native .npc-shops-window .ns-mp-catalog-head strong,
+.application.npc-shops-native .npc-shops-window .ns-mp-stock .ns-category h3,
+.application.npc-shops-native .npc-shops-window .ns-mp-bill-card > small,
+.application.npc-shops-native .npc-shops-window .ns-mp-bill-card h3 {
+  color: #ead4ac !important;
+}
+.application.npc-shops-native .npc-shops-window button:not(.ns-mp-item-preview),
+.application.npc-shops-native .npc-shops-window button:not(.ns-mp-item-preview):hover:not(:disabled) {
+  color: #f0ede7 !important;
+}
+.application.npc-shops-native .npc-shops-window button:not(.ns-mp-item-preview).active {
+  color: #fff3da !important;
+  background: #39342d !important;
+  border-color: #b69a64 !important;
+}
+.application.npc-shops-native .npc-shops-window button:disabled {
+  color: #bcb8b2 !important;
+}
+.application.npc-shops-native .npc-shops-window input:not([type="checkbox"]),
+.application.npc-shops-native .npc-shops-window select,
+.application.npc-shops-native .npc-shops-window textarea,
+.application.npc-shops-native .npc-shops-window select option {
+  color: #f7f4ef !important;
+  background-color: #1d1d22 !important;
+}
+.application.npc-shops-native .npc-shops-window input::placeholder,
+.application.npc-shops-native .npc-shops-window textarea::placeholder {
+  color: #bcb8b2 !important;
+  opacity: 1;
+}
+.application.npc-shops-native .npc-shops-window .ns-mp-search {
+  color: #d7c6a9 !important;
+}
+.application.npc-shops-native .npc-shops-window .ns-money-unit small {
+  color: inherit !important;
+}
