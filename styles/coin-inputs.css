@@ -115,3 +115,35 @@
 @media(max-width:650px) {
  .npc-shops-window .ns-buy-price-editor { flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; }
 }
+
+/* Native v14: Foundry/dnd5e can set text tokens on the input itself,
+ * overriding inherited shop tokens. Explicitly protect the numeric glyphs. */
+.application.npc-shops-native .npc-shops-window .ns-coin-inputs .ns-coin-input input[type="number"] {
+  --input-text-color: #f7f4ef !important;
+  --color-text-primary: #f7f4ef !important;
+  --input-background-color: #1d1d22 !important;
+  color: #f7f4ef !important;
+  -webkit-text-fill-color: #f7f4ef !important;
+  caret-color: #f7f4ef !important;
+  background: #1d1d22 !important;
+  border-color: #746b5c !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  color-scheme: dark !important;
+}
+.application.npc-shops-native .npc-shops-window .ns-coin-inputs .ns-coin-input input[type="number"]:is(:focus, :hover, :disabled, [readonly]) {
+  color: #f7f4ef !important;
+  -webkit-text-fill-color: #f7f4ef !important;
+  opacity: 1 !important;
+}
+.application.npc-shops-native .npc-shops-window .ns-coin-inputs .ns-coin-input input[type="number"]:focus {
+  outline: 1px solid #d4ae6e !important;
+  border-color: #d4ae6e !important;
+}
+.application.npc-shops-native .npc-shops-window .ns-coin-inputs .ns-coin-input input[type="number"]::placeholder {
+  color: #bcb8b2 !important;
+  -webkit-text-fill-color: #bcb8b2 !important;
+  opacity: 1 !important;
+}
