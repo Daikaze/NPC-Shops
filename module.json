@@ -39,7 +39,7 @@
   ],
   "url": "https://github.com/Daikaze/NPC-Shops",
   "manifest": "https://raw.githubusercontent.com/Daikaze/NPC-Shops/main/module.json",
-  "download": "https://github.com/Daikaze/NPC-Shops/releases/download/v0.5.10/npc-shops.zip",
+  "download": "https://github.com/Daikaze/NPC-Shops/archive/4992b3cde8e1f05ff7df6ff002b87f3a27406fda.zip",
   "readme": "README.md",
   "license": "LICENSE",
   "socket": true
