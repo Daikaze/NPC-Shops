@@ -331,7 +331,23 @@ export class ShopWindow {
         <div class="ns-mp-init">${this.gm && isNpcActor(actor)
           ? button('enable','Make Merchant')
           : 'Only NPC actors may be made merchants.'}</div>`;
-    if (this.nativeApp) this.element.querySelector?.(".ns-mp-top")?.remove();
+    if (this.nativeApp) {
+      this.element.querySelector?.(".ns-mp-top")?.remove();
+      // Foundry v14 themes may define color directly on numeric input controls.
+      // Set the final paint properties on the actual coin fields, not just
+      // inherited CSS variables; this also survives rebuilding the storefront.
+      for (const input of this.element.querySelectorAll('input[data-coin-field][data-coin]')) {
+        input.style.setProperty("--input-text-color", "#ffffff", "important");
+        input.style.setProperty("--color-text-primary", "#ffffff", "important");
+        input.style.setProperty("color", "#ffffff", "important");
+        input.style.setProperty("-webkit-text-fill-color", "#ffffff", "important");
+        input.style.setProperty("caret-color", "#ffffff", "important");
+        input.style.setProperty("background-color", "#202126", "important");
+        input.style.setProperty("opacity", "1", "important");
+        input.style.setProperty("font-size", "13px", "important");
+        input.style.setProperty("font-weight", "700", "important");
+      }
+    }
     this.element.classList?.toggle?.('ns-is-minimized',this.minimized);
     // Legacy V11 uses its custom resize handles. V14 uses Foundry native resize.
     if (!this.nativeApp) this.element.insertAdjacentHTML?.('beforeend', '<div class="ns-shop-resize-edge ns-shop-resize-right" data-ns-resize="right" title="Drag left or right to resize width" aria-label="Resize shop width"></div><div class="ns-shop-resize-edge ns-shop-resize-left" data-ns-resize="left" title="Drag left or right to resize width" aria-label="Resize shop width"></div><div class="ns-shop-resize-edge ns-shop-resize-bottom" data-ns-resize="bottom" title="Drag up or down to resize height" aria-label="Resize shop height"></div><div class="ns-shop-resize-handle" data-ns-resize="bottom-right" title="Drag to resize width and height" aria-label="Resize shop"></div>');
